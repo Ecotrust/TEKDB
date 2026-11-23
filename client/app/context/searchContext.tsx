@@ -3,9 +3,11 @@ import React, {
   useCallback,
   use,
   useState,
+  useEffect,
+  useMemo,
 } from "react";
 import type { ReactNode } from "react";
-import {useLocation} from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import type { FilterCategories, Result } from "../types";
 import { useNavigate } from "react-router";
 import { submitSearchAction } from "./action";
@@ -28,58 +30,100 @@ interface SearchProviderProps {
   children: ReactNode;
 }
 
+const CATEGORIES_PARAM = "categories";
+
+// A missing param means "all categories"; an empty param means none are selected.
+const parseCategories = (param: string | null): FilterCategories[] => {
+  if (param === null) return CATEGORIES;
+  return param
+    .split(",")
+    .filter((c): c is FilterCategories =>
+      CATEGORIES.includes(c as FilterCategories),
+    );
+};
+
+// the API treats no categories as "all", so skip the request when none are selected
+const fetchResults = async (
+  categories: FilterCategories[],
+  query: string,
+): Promise<Result[]> => {
+  if (!categories.length) return [];
+  const { results } = await submitSearchAction({ categories, query });
+  return results;
+};
+
 export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [categories, setCategories] = useState<FilterCategories[]>(CATEGORIES);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoriesParam = searchParams.get(CATEGORIES_PARAM);
+  const categories = useMemo(
+    () => parseCategories(categoriesParam),
+    [categoriesParam],
+  );
   const [results, setResults] = useState<Result[]>([]);
   const [query, setQuery] = useState<string>(""); // search query input by the user
   const [searchedQuery, setSearchedQuery] = useState<string>(""); // the executed searched query
 
   const handleCategoryTypeChange = useCallback(
     (type: FilterCategories) => {
-      if (categories.includes(type)) {
-        setCategories(
-          categories.filter((category: FilterCategories) => category !== type),
-        );
-        return categories.filter((category: FilterCategories) => category !== type);
-      } else {
-        setCategories([...categories, type]);
-        return [...categories, type];
-      }
+      const newCategories = categories.includes(type)
+        ? categories.filter((category) => category !== type)
+        : [...categories, type];
+      setSearchParams((searchParams) => {
+        searchParams.set(CATEGORIES_PARAM, newCategories.join(","));
+        return searchParams;
+      });
     },
-    [categories],
+    [categories, setSearchParams],
   );
 
   const handleQueryChange = useCallback((query: string) => {
     setQuery(query);
   }, []);
 
-  const handleSearch = useCallback(async (categoriesToSearch?: FilterCategories[]) => {
-    try {
-      const response = await submitSearchAction({ categories: categoriesToSearch ?? categories, query });
-      const { results } = response;
-      setResults(results);
-      setSearchedQuery(query); // update the executed searched query
-      if (location.pathname !== "/search") {
-        await navigate("/search");
+  const handleSearch = useCallback(
+    async (categoriesToSearch: FilterCategories[] = categories) => {
+      try {
+        const results = await fetchResults(categoriesToSearch, query);
+        setResults(results);
+        setSearchedQuery(query); // update the executed searched query
+        if (location.pathname !== "/search") {
+          const params = new URLSearchParams(location.search);
+          params.set(CATEGORIES_PARAM, categoriesToSearch.join(","));
+          await navigate({ pathname: "/search", search: `?${params}` });
+        }
+      } catch (error) {
+        console.error("Search failed", error);
       }
-    } catch (error) {
-      console.error("Search failed", error);
-    }
-  }, [categories, query, location]);
+    },
+    [categories, query, location, navigate],
+  );
 
   const handleCategoryAndSearch = useCallback(
     (category: FilterCategories) => {
       const newCategories = categories.includes(category)
-        ? categories.filter((c: FilterCategories) => c !== category)
+        ? categories.filter((c) => c !== category)
         : [...categories, category];
       handleSearch(newCategories);
       handleCategoryTypeChange(category);
     },
-    [categories, handleSearch, handleCategoryTypeChange]
+    [categories, handleSearch, handleCategoryTypeChange],
   );
-  
+
+  // if the categories param is missing, select all categories in the URL
+  useEffect(() => {
+    if (categoriesParam === null) {
+      setSearchParams(
+        (searchParams) => {
+          searchParams.set(CATEGORIES_PARAM, CATEGORIES.join(","));
+          return searchParams;
+        },
+        { replace: true },
+      );
+    }
+  }, [categoriesParam, setSearchParams]);
+
   const value = {
     categories,
     results,

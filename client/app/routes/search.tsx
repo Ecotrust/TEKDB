@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from "react";
+import React, { useMemo, useCallback, useEffect } from "react";
 import {
   createColumnHelper,
   tableFeatures,
@@ -161,6 +161,11 @@ const SearchRoute: React.FC = () => {
     query,
     searchedQuery,
   } = useSearch();
+
+  useEffect(() => {
+    // execute search on initial load
+    handleSearch();
+  }, []);
 
   const onSubmit = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
