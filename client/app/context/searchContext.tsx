@@ -31,6 +31,7 @@ interface SearchProviderProps {
 }
 
 const CATEGORIES_PARAM = "categories";
+const FILTER_PARAM = "filter";
 
 // A missing param means "all categories"; an empty param means none are selected.
 const parseCategories = (param: string | null): FilterCategories[] => {
@@ -62,8 +63,10 @@ export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
     [categoriesParam],
   );
   const [results, setResults] = useState<Result[]>([]);
-  const [query, setQuery] = useState<string>(""); // search query input by the user
-  const [searchedQuery, setSearchedQuery] = useState<string>(""); // the executed searched query
+  const [query, setQuery] = useState<string>(
+    () => searchParams.get(FILTER_PARAM) ?? "",
+  );
+  const searchedQuery = searchParams.get(FILTER_PARAM) ?? ""; // the executed searched query
 
   const handleCategoryTypeChange = useCallback(
     (type: FilterCategories) => {
@@ -87,17 +90,19 @@ export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
       try {
         const results = await fetchResults(categoriesToSearch, query);
         setResults(results);
-        setSearchedQuery(query); // update the executed searched query
+        const params = new URLSearchParams(location.search);
+        params.set(CATEGORIES_PARAM, categoriesToSearch.join(","));
+        params.set(FILTER_PARAM, query);
         if (location.pathname !== "/search") {
-          const params = new URLSearchParams(location.search);
-          params.set(CATEGORIES_PARAM, categoriesToSearch.join(","));
           await navigate({ pathname: "/search", search: `?${params}` });
+        } else {
+          setSearchParams(params);
         }
       } catch (error) {
         console.error("Search failed", error);
       }
     },
-    [categories, query, location, navigate],
+    [categories, query, location, navigate, setSearchParams],
   );
 
   const handleCategoryAndSearch = useCallback(

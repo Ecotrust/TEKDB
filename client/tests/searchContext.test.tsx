@@ -152,6 +152,23 @@ describe("SearchProvider", () => {
       expect(result.current.searchedQuery).toBe("");
     });
 
+    it("restores the query from the filter param and keeps it after searching", async () => {
+      const { result } = renderSearch("/search?categories=places&filter=salmon");
+
+      expect(result.current.query).toBe("salmon");
+      expect(result.current.searchedQuery).toBe("salmon");
+
+      await act(() => result.current.handleSearch());
+
+      expect(mockedSubmitSearch).toHaveBeenLastCalledWith({
+        categories: ["places"],
+        query: "salmon",
+      });
+      expect(new URLSearchParams(currentLocation.search).get("filter")).toBe(
+        "salmon",
+      );
+    });
+
     it("handleSearch searches all categories when the param was missing", async () => {
       const { result } = renderSearch();
 
