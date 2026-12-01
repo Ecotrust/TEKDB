@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { MemoryRouter, useLocation } from "react-router";
+import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import type { Location } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SearchProvider, useSearch } from "../app/context/searchContext";
@@ -45,6 +45,21 @@ const renderSearch = (initialEntry = "/search") => {
   );
   return renderHook(() => useSearch(), { wrapper });
 };
+
+const renderSearchWithNavigate = (initialEntry: string) => {
+  const wrapper = ({ children }: { children: ReactNode }) => (
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <SearchProvider>{children}</SearchProvider>
+      <LocationSpy />
+    </MemoryRouter>
+  );
+  return renderHook(() => ({ search: useSearch(), navigate: useNavigate() }), {
+    wrapper,
+  });
+};
+
+const filterParam = () =>
+  new URLSearchParams(currentLocation.search).get("filter");
 
 const categoriesParam = () =>
   new URLSearchParams(currentLocation.search).get("categories");
@@ -182,14 +197,14 @@ describe("SearchProvider", () => {
     });
 
     it("handleSearch submits the current query and selected categories", async () => {
-      const { result } = renderSearch("/search?categories=resources");
+      const { result } = renderSearch("/explore?categories=places");
 
       act(() => result.current.handleQueryChange("salmon"));
       await act(() => result.current.handleSearch());
 
       expect(mockedSubmitSearch).toHaveBeenCalledTimes(1);
       expect(mockedSubmitSearch).toHaveBeenLastCalledWith({
-        categories: ["resources"],
+        categories: ["places"],
         query: "salmon",
       });
       expect(result.current.searchedQuery).toBe("salmon");
@@ -198,8 +213,8 @@ describe("SearchProvider", () => {
 
     it("handleSearch clears results without calling the API when no categories are selected", async () => {
       const { result } = renderSearch("/search?categories=places");
-      await act(() => result.current.handleSearch());
-      expect(result.current.results).toEqual(sampleResults);
+      await waitFor(() => expect(result.current.results).toEqual(sampleResults));
+      expect(mockedSubmitSearch).toHaveBeenCalledTimes(1);
 
       act(() => result.current.handleCategoryTypeChange("places"));
       act(() => result.current.handleQueryChange("salmon"));
@@ -250,8 +265,8 @@ describe("SearchProvider", () => {
   describe("handleCategoryAndSearch", () => {
     it("searches with the category removed and updates the URL", async () => {
       const { result } = renderSearch("/search?categories=places,media");
-
-      act(() => result.current.handleCategoryAndSearch("places"));
+      // uncheck places
+      await act(() => result.current.handleCategoryAndSearch("places"));
 
       await waitFor(() =>
         expect(mockedSubmitSearch).toHaveBeenLastCalledWith({
@@ -266,7 +281,8 @@ describe("SearchProvider", () => {
       const { result } = renderSearch("/search?categories=places");
 
       act(() => result.current.handleQueryChange("elk"));
-      act(() => result.current.handleCategoryAndSearch("activities"));
+      // check activities
+      await act(() => result.current.handleCategoryAndSearch("activities"));
 
       await waitFor(() =>
         expect(mockedSubmitSearch).toHaveBeenLastCalledWith({
@@ -280,15 +296,97 @@ describe("SearchProvider", () => {
 
     it("shows no results when the last category is unchecked", async () => {
       const { result } = renderSearch("/search?categories=places");
-      await act(() => result.current.handleSearch());
-      expect(result.current.results).toEqual(sampleResults);
-
-      act(() => result.current.handleCategoryAndSearch("places"));
+      await waitFor(() => expect(result.current.results).toEqual(sampleResults));
+      // uncheck places
+      await act(() => result.current.handleCategoryAndSearch("places"));
 
       await waitFor(() => expect(result.current.results).toEqual([]));
       expect(mockedSubmitSearch).toHaveBeenCalledTimes(1);
       expect(result.current.categories).toEqual([]);
       expect(categoriesParam()).toBe("");
+    });
+  });
+
+  describe("URL sync", () => {
+    it("searches from the URL on /search without adding a history entry", async () => {
+      const { result } = renderSearch(
+        "/search?categories=places&filter=salmon",
+      );
+
+      await waitFor(() => expect(result.current.results).toEqual(sampleResults));
+      expect(mockedSubmitSearch).toHaveBeenCalledTimes(1);
+      expect(mockedSubmitSearch).toHaveBeenLastCalledWith({
+        categories: ["places"],
+        query: "salmon",
+      });
+      expect(result.current.query).toBe("salmon");
+      expect(currentLocation.key).toBe("default");
+    });
+
+    it("does not search again after handleSearch navigates to /search", async () => {
+      const { result } = renderSearch("/explore?categories=places");
+
+      act(() => result.current.handleQueryChange("salmon"));
+      await act(() => result.current.handleSearch());
+
+      expect(currentLocation.pathname).toBe("/search");
+      expect(filterParam()).toBe("salmon");
+      expect(mockedSubmitSearch).toHaveBeenCalledTimes(1);
+    });
+
+    it("syncs the query, searchedQuery and results when navigating back", async () => {
+      const { result } = renderSearchWithNavigate("/search?categories=places");
+      await waitFor(() => expect(mockedSubmitSearch).toHaveBeenCalledTimes(1));
+
+      const salmonResults = [{ ...sampleResults[0], headline: "salmon" }];
+      const cedarResults = [{ ...sampleResults[0], headline: "cedar" }];
+      mockedSubmitSearch.mockResolvedValueOnce({ results: salmonResults });
+      act(() => result.current.search.handleQueryChange("salmon"));
+      await act(() => result.current.search.handleSearch());
+      mockedSubmitSearch.mockResolvedValueOnce({ results: cedarResults });
+      act(() => result.current.search.handleQueryChange("cedar"));
+      await act(() => result.current.search.handleSearch());
+      expect(result.current.search.results).toEqual(cedarResults);
+
+      mockedSubmitSearch.mockResolvedValueOnce({ results: salmonResults });
+      // navigate back to the salmon search
+      act(() => {
+        result.current.navigate(-1);
+      });
+
+      await waitFor(() =>
+        expect(result.current.search.results).toEqual(salmonResults),
+      );
+      expect(result.current.search.searchedQuery).toBe("salmon");
+      expect(result.current.search.query).toBe("salmon");
+      expect(filterParam()).toBe("salmon");
+      expect(mockedSubmitSearch).toHaveBeenLastCalledWith({
+        categories: ["places"],
+        query: "salmon",
+      });
+    });
+
+    it("ignores results from a superseded search", async () => {
+      const { result } = renderSearch("/explore?categories=places");
+      let resolveSlow: (value: { results: Result[] }) => void = () => {};
+      mockedSubmitSearch.mockImplementationOnce(
+        () => new Promise((resolve) => (resolveSlow = resolve)),
+      );
+      const fastResults = [{ ...sampleResults[0], headline: "fast" }];
+      mockedSubmitSearch.mockResolvedValueOnce({ results: fastResults });
+
+      let slowSearch: Promise<void> = Promise.resolve();
+      act(() => {
+        slowSearch = result.current.handleCategoryAndSearch("media");
+      });
+      await act(() => result.current.handleCategoryAndSearch("sources"));
+      await act(async () => {
+        resolveSlow({ results: sampleResults });
+        await slowSearch;
+      });
+
+      expect(result.current.results).toEqual(fastResults);
+      expect(categoriesParam()).toBe("places,media,sources");
     });
   });
 });
