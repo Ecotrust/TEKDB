@@ -8,6 +8,7 @@ export default [
     route("", "layouts/private-route.tsx", [
       route("explore", "./routes/explore.tsx"),
       route("search", "./routes/search.tsx"),
+      route("explore/:type/:id", "./routes/record-detail.tsx"),
     ]),
   ]),
 ] satisfies RouteConfig;

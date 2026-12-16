@@ -54,3 +54,19 @@ export async function getAuthSession(): Promise<AuthSessionResponse> {
   const resp = await tekdbApi.get<AuthSessionResponse>("/api/auth/session/");
   return resp.data;
 }
+
+export type RecordDetailsResponse = {
+  id: string;
+  model: string;
+  record: Record<string, unknown>;
+};
+
+export async function fetchRecordDetails(
+  modelType: string,
+  id: string
+): Promise<RecordDetailsResponse> {
+  const resp = await tekdbApi.get<RecordDetailsResponse>(
+    `/api/explore/${modelType}/${id}/`
+  );
+  return resp.data;
+}

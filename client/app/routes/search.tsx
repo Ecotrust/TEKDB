@@ -7,6 +7,7 @@ import {
   useTable,
   metaHelper,
 } from "@tanstack/react-table";
+import { useNavigate } from "react-router";
 import { Table as BTable } from "react-bootstrap";
 
 import { useSearch } from "../context/searchContext";
@@ -33,6 +34,7 @@ const Table: React.FC<{ data: Result[]; columns: any[] }> = ({
   data,
   columns,
 }) => {
+  const navigate = useNavigate();
   const table = useTable(
     {
       features,
@@ -94,18 +96,18 @@ const Table: React.FC<{ data: Result[]; columns: any[] }> = ({
         <tbody>
           {table.getRowModel().rows.map((row) => {
             return (
-              <tr key={row.id} onClick={() => console.log(row.original.link)}>
-                {row.getAllCells().map((cell) => {
-                  return (
-                    <td
-                      key={cell.id}
-                      className={cell.column.columnDef.meta?.className ?? ""}
-                    >
-                      <table.FlexRender cell={cell} />
-                    </td>
-                  );
-                })}
-              </tr>
+                <tr key={row.id} onClick={() => navigate(row.original.link)}>
+                  {row.getAllCells().map((cell) => {
+                    return (
+                      <td
+                        key={cell.id}
+                        className={cell.column.columnDef.meta?.className ?? ""}
+                      >
+                        <table.FlexRender cell={cell} />
+                      </td>
+                    );
+                  })}
+                </tr>
             );
           })}
         </tbody>
