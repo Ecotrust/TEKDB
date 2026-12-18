@@ -1,18 +1,19 @@
-nav.navbar {
+.header {
   align-items: stretch;
   background-color: var(--default_background);
   border-bottom: 1px solid var(--black);
   height: var(--header_height);
 }
 
-.navbar-brand {
-  margin-right: auto;
+.navbarBrand {
+  margin-right: auto; 
+  color: rgba(0, 0, 0, .9);
 }
 
 /* Wrapper for logo */
 /* Logo value is a django variable in navbar.html */
 /* Logo is assigned as the background-image for .navbar-brand-wrapper */
-.navbar-brand-wrapper {
+.navbarBrandWrapper {
   align-content: center;
   align-items: center;
   background-repeat: no-repeat;
@@ -38,40 +39,42 @@ nav.navbar {
   * For default styles see .navbar-brand-wrapper
 */
 
-.navbar-brand-wrapper.text-before {
+
+.text-before {
   background-position: right center;
   text-align: left;
 }
 
-.navbar-brand-wrapper.text-after {
+
+.text-after {
   background-position: left center;
   text-align: right;
 }
 
-.navbar-brand-text {
+.navbarBrandText {
   width: 100%;
 }
 
 /*
-  * Navbar Toggler
+  * Navbar Toggle
   * 
 */
 
-ul.navbar-nav {
+ul.navbarNav {
   width: 100%;
   margin-left: 10%;
 }
 
-.navbar-toggler {
+.navbarToggle {
   margin-bottom: calc(var(--header_height)/4);
 }
 
-ul.navbar-nav li.nav-item {
+ul.navbarNav li.navItem {
   flex-grow: 3;
   text-align: center;
 }
 
-ul.navbar-nav li.nav-item a.nav-link {
+ul.navbarNav li.navItem a.navLink {
   border-bottom: 3px solid transparent;
   color: var(--black);
   display: inline-block;
@@ -81,37 +84,35 @@ ul.navbar-nav li.nav-item a.nav-link {
   transition: border-bottom 0.2s ease-in-out;
 }
 
-ul.navbar-nav li.nav-item a.nav-link.disabled {
+ul.navbarNav li.navItem a.navLink.disabled {
   color: rgba(0, 0, 0, .3);
 }
 
-ul.navbar-nav li.nav-item a.nav-link:hover {
+ul.navbarNav li.navItem a.navLink:hover {
   border-bottom: 3px solid var(--highlight_underline);
   color: var(--black);
 }
 
-ul.navbar-nav li.nav-item.active a.nav-link {
+ul.navbarNav li.navItem.active a.navLink {
   border-bottom: 3px solid var(--highlight_underline);
 }
 
-ul.navbar-nav li.nav-item.user-menu {
+ul.navbarNav li.navItem.userMenu {
   text-align: right;
 }
 
-ul.navbar-nav li.nav-item.user-menu a.header-button,
-ul.navbar-nav li.nav-item.user-menu a#userDropdown {
-  /* background-color: var(--alt_bg); */
-  font-family: var(--font-sans-serif);
+ul.navbarNav li.navItem.userMenu a.header-button,
+ul.navbarNav li.navItem.userMenu a#userDropdown {
   font-size: .9375em;
   padding: .6375em 1.375em;
 }
 
-/* ul.navbar-nav li.nav-item.user-menu a.header-button,
-ul.navbar-nav li.nav-item.user-menu a#userDropdown:hover {
+ul.navbarNav li.navItem.userMenu a.header-button,
+ul.navbarNav li.navItem.userMenu a#userDropdown:hover {
   border: 1px solid var(--default_border);
-} */
+}
 
-ul.navbar-nav li.nav-item.user-menu ul.dropdown-menu[data-bs-popper] {
+ul.navbarNav li.navItem.userMenu ul.dropdown-menu[data-bs-popper] {
   left: unset;
   right: 2rem;
 }

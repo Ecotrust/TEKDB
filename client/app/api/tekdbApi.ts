@@ -3,9 +3,17 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from "axios";
+import type { ModelType, RecordDetailsResponse } from "~/types";
 
-const baseURL =
-  (import.meta.env.VITE_API_BASE_URL as string) || `http://localhost:8000/`;
+// Public URL of the Django app, used for API calls and links to Django pages (e.g. /admin).
+export const djangoBaseUrl = (
+  (import.meta.env.VITE_API_BASE_URL as string) || "http://localhost:8000"
+).replace(/\/+$/, "");
+
+const baseURL = `${djangoBaseUrl}/`;
+
+// Django returns media as a bare filename; it is served under MEDIA_URL ("/media/").
+export const mediaUrl = (file: string) => `/media/${file.replace(/^\/+/, "")}`;
 
 export type AuthSessionResponse = {
   authenticated: boolean;
@@ -31,7 +39,7 @@ tekdbApi.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 export const returnOnSuccess = (response: AxiosResponse) => response;
@@ -55,18 +63,12 @@ export async function getAuthSession(): Promise<AuthSessionResponse> {
   return resp.data;
 }
 
-export type RecordDetailsResponse = {
-  id: string;
-  model: string;
-  record: Record<string, unknown>;
-};
-
 export async function fetchRecordDetails(
-  modelType: string,
-  id: string
+  modelType: ModelType | "Resourcesactivityevents" | "resourcesactivityevents",
+  id: string,
 ): Promise<RecordDetailsResponse> {
   const resp = await tekdbApi.get<RecordDetailsResponse>(
-    `/api/explore/${modelType}/${id}/`
+    `/api/explore/${modelType}/${id}/`,
   );
   return resp.data;
 }

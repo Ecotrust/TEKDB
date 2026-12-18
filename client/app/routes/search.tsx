@@ -16,7 +16,7 @@ import SearchInput from "../components/search-input";
 import { CATEGORIES } from "../types";
 import type { Result } from "../types";
 
-import "./search.css";
+import styles from "./search.module.css";
 
 interface ColumnMeta {
   className?: string;
@@ -177,7 +177,7 @@ const SearchRoute: React.FC = () => {
       columnHelper.accessor("category_name", {
         cell: (info) => info.getValue(),
         meta: {
-          className: "category-name-col",
+          className: `${styles.categoryNameCol}`,
         },
       }),
       columnHelper.accessor("name", {
@@ -198,19 +198,17 @@ const SearchRoute: React.FC = () => {
 
   return (
     <div className="container content-container">
-      <form className="explore-form" onSubmit={onSubmit}>
+      <form className={styles.exploreForm} onSubmit={onSubmit}>
         <div className="form-group row">
           <div className="col col-md-2"></div>
           <div className="col col-md-8">
-            <div className="input-group query-input-group">
-              <SearchInput
-                onInputChange={handleQueryChange}
-                placeholder="Search"
-                submitValue="Apply Filter"
-                showSubmitButton={true}
-                value={query}
-              />
-            </div>
+            <SearchInput
+              onInputChange={handleQueryChange}
+              placeholder="Search"
+              submitValue="Apply Filter"
+              showSubmitButton={true}
+              value={query}
+            />
           </div>
           <div className="col col-md-2"></div>
         </div>
@@ -230,9 +228,9 @@ const SearchRoute: React.FC = () => {
         </div>
       </form>
       <div className="row content-row">
-        <div className="col col-md-8 results-left ">
+        <div className="col col-md-8">
           <div className="row justify-content-center">
-            <div className="col-auto px-4 results-control-left">
+            <div className="col-auto px-4">
               <span>
                 Results: {results.length}
                 <i>
@@ -242,7 +240,7 @@ const SearchRoute: React.FC = () => {
                 </i>
               </span>
             </div>
-            <div className="col-auto px-4 results-controls-right">
+            <div className="col-auto px-4">
               <div id="export-links">
                 <span>
                   <svg

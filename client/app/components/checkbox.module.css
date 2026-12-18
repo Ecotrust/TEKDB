@@ -1,9 +1,9 @@
-.checkbox-control {
+.checkboxControl {
   display: inline-block;
   position: relative;
 }
 
-.checkbox-input {
+.checkboxInput {
   height: 16px;
   left: 0;
   margin: 0;
@@ -15,16 +15,16 @@
   z-index: 1;
 }
 
-.checkbox-input:checked ~ label {
+.checkboxInput:checked ~ label {
   background-color: var(--secondary_a);
 }
 
-.checkbox-input:focus-visible + .checkbox-label {
+.checkboxInput:focus-visible + .checkboxLabel {
   outline: 2px solid var(--secondary_a);
   outline-offset: 2px;
 }
 
-.checkbox-label {
+.checkboxLabel {
   background: var(--white);
   border: 2px solid var(--secondary_a);
   display: inline-block;

@@ -2,9 +2,10 @@ import React, {useEffect} from "react";
 import { useSearch } from "../context/searchContext";
 import Checkbox from "../components/checkbox";
 import SearchInput from "../components/search-input";
+import Arrow from "../components/arrow";
 import { CATEGORIES } from "../types";
 
-import "./explore.css";
+import styles from "./explore.module.css";
 
 const ExploreRoute: React.FC = () => {
   const {
@@ -27,11 +28,11 @@ const ExploreRoute: React.FC = () => {
   return (
     <div className="container-fluid">
       <div className="row content-row">
-        <div className="col well content-well accent-bg">
+        <div className={`col well content-well ${styles.accentBg}`}>
           <section className="container">
-            <div className="explore-form-row row min-full-height">
-              <div className="col form-wrapper">
-                <form className="explore-form" onSubmit={onSubmit}>
+            <div className={`${styles.exploreFormRow} row`}>
+              <div className={`col ${styles.formWrapper}`}>
+                <form className={styles.exploreForm} onSubmit={onSubmit}>
                   <h1>Search &amp; Browse</h1>
                   <p>
                     You can search by term alone and/or add category filters
@@ -46,7 +47,7 @@ const ExploreRoute: React.FC = () => {
                     </em>
                   </p>
 
-                  <div className=" explore-input-group">
+                  <div className={styles.exploreInputGroup}>
                     <SearchInput
                       onInputChange={handleQueryChange}
                       placeholder="Search"
@@ -73,9 +74,9 @@ const ExploreRoute: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="button-wrapper">
+                  <div className={styles.buttonWrapper}>
                     <button className="btn btn-style" type="submit">
-                      Go <span className="arrow-right"></span>
+                      Go <Arrow direction="right" />
                     </button>
                   </div>
                 </form>

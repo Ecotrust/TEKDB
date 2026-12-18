@@ -1,0 +1,70 @@
+.accentBg {
+  background: var(--accent_bg);
+}
+
+.accentBg h1 {
+  font-size: 2.5em;
+  font-family: var(--font-sans-serif-bold);
+  letter-spacing: var(--letter_spacing);
+  line-height: 1.4375;
+}
+
+.accentBg p {
+  font-size: 1.25em;
+  letter-spacing: 0.05em;
+  margin: calc(var(--margin_top) / 2) 0 calc(var(--margin_bottom) * 2);
+}
+
+.accentBg button {
+  letter-spacing: 0.125em;
+  padding: .6375em 1.375em;
+  font-size: 1.0375em;
+}
+
+.accentBg button.btn:hover {
+  background: var(--primary_a);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.formWrapper {
+  margin-top: calc(var(--margin_top) * 2);
+  text-align: center;
+}
+
+.formWrapper .explore-form h1:nth-of-type(2)::after {
+  background: var(--secondary_b);
+  border-radius: 50%;
+  color: var(--white);
+  content: "OR";
+  font-size: 0.3125em;
+  height: 4em;
+  left: 50%;
+  line-height: 4em;
+  position: absolute;
+  text-align: center;
+  top: -5em;
+  transform: translateX(-50%);
+  width: 4em;
+  white-space: nowrap;
+}
+
+.exploreFormRow {
+  align-items: stretch;
+  flex-direction: row;
+  min-height: calc(100vh - 96px);
+}
+
+.exploreForm {
+  margin-top: calc(var(--margin_top) * 2);
+}
+
+.exploreInputGroup {
+  padding: 0 10%;
+}
+
+.buttonWrapper {
+  margin: calc(var(--margin_top) * 2) 0;
+  position: relative;
+  text-align: center;
+}

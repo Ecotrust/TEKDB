@@ -1,0 +1,29 @@
+.categoryNameCol {
+  color: var(--secondary_a) !important;
+  font-size: 0.75em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.exploreForm {
+    margin-top: calc(var(--margin_top) * 2);
+}
+
+.form-center {
+  text-align: center;
+}
+
+input[type="text"],
+.form-control,
+input[type="password"] {
+  background: var(--white);
+  border-color: var(--secondary_a);
+  border-radius: 2em;
+  border-width: 2px;
+  font-size: 1.125em;
+  line-height: 2;
+}
+
+.highlight {
+  background-color: yellow;
+}
