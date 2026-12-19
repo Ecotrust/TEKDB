@@ -1,0 +1,9 @@
+.exportLinks {
+  list-style-type: none;
+}
+
+.exportLinks li a,
+.exportLinks a,
+.exportLinks li span{
+  color: var(--link_color);
+}

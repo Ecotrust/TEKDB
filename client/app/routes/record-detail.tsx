@@ -6,6 +6,7 @@ import type { Route } from "./+types/record-detail";
 import { ModelTypeToName } from "../types";
 import { fetchRecordDetails, mediaUrl } from "../api/tekdbApi";
 import Arrow from "../components/arrow";
+import ExportLinks from "../components/export-links";
 
 // Load in the browser so the user's session cookie is sent with the request.
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
@@ -40,7 +41,7 @@ export function HydrateFallback() {
 const RecordDetailRoute: React.FC = () => {
   const recordDetails = useLoaderData<typeof clientLoader>();
   const navigate = useNavigate();
-  console.log("recordDetails", recordDetails);
+
   return (
     <div className="container-fluid">
       <div className={`row ${styles.fullHeightRow}`}>
@@ -57,34 +58,10 @@ const RecordDetailRoute: React.FC = () => {
                 </button>
               </div>
               <div className="col col-md-4 text-right">
-                <div id="export-links">
-                  <span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="12"
-                      height="14.571"
-                      viewBox="0 0 12 14.571"
-                    >
-                      <path
-                        id="Icon_material-file-download"
-                        data-name="Icon material-file-download"
-                        d="M19.5,9.643H16.071V4.5H10.929V9.643H7.5l6,6Zm-12,7.714v1.714h12V17.357Z"
-                        transform="translate(-7.5 -4.5)"
-                      />
-                    </svg>
-                  </span>
-                  <a
-                    href={`/export/${recordDetails.model}/${recordDetails.id}/csv/`}
-                  >
-                    .csv
-                  </a>
-                  |
-                  <a
-                    href={`/export/${recordDetails.model}/${recordDetails.id}/xls/`}
-                  >
-                    .xls
-                  </a>
-                </div>
+                <ExportLinks
+                  csvLink={`/export/${recordDetails.model}/${recordDetails.id}/csv/`}
+                  xlsxLink={`/export/${recordDetails.model}/${recordDetails.id}/xls/`}
+                />
               </div>
             </div>
             <div className={`row ${styles.contentRow}`}>
