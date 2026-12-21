@@ -208,21 +208,23 @@ const RecordDetailRoute: React.FC = () => {
                     )}
                   </div>
                   {typeof recordDetails.record.media === "object" &&
-                    recordDetails.record.media.type === "image" && (
+                    recordDetails.record.media?.file && (
                       <div className="col-md-6">
-                        <div className="row">
-                          <img
-                            className={styles.mediaImage}
-                            src={mediaUrl(recordDetails.record.media.file)}
-                            alt={recordDetails.record.name}
-                          />
-                        </div>
+                        {recordDetails.record.media.type === "image" && (
+                           <div className="row">
+                             <img
+                               className={styles.mediaImage}
+                               src={mediaUrl(recordDetails.record.media.file)}
+                               alt={recordDetails.record.name}
+                             />
+                           </div>
+                         )}
 
                         {!recordDetails.record.restricted && (
                           <div className="row">
                             <div className="col">
                               <a
-                                href={mediaUrl(recordDetails.record.media.file)}
+                                href={`/api/explore/${recordDetails.model}/${recordDetails.id}/download`}
                                 className={`btn ${styles.btnDownload}`}
                               >
                                 Download
