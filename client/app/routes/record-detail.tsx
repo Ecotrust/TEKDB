@@ -45,7 +45,7 @@ const RecordDetailRoute: React.FC = () => {
   const location = useLocation();
   const searchParams =
     (location.state as { searchParams?: string } | null)?.searchParams ?? "";
-    
+
 
   return (
     <div className="container-fluid">
@@ -63,8 +63,8 @@ const RecordDetailRoute: React.FC = () => {
               </div>
               <div className="col col-md-4 text-right">
                 <ExportLinks
-                  csvLink={`/export/${recordDetails.model}/${recordDetails.id}/csv/`}
-                  xlsxLink={`/export/${recordDetails.model}/${recordDetails.id}/xls/`}
+                  csvLink={`api/export/${recordDetails.model}/${recordDetails.id}/csv/`}
+                  xlsxLink={`api/export/${recordDetails.model}/${recordDetails.id}/xls/`}
                 />
               </div>
             </div>
