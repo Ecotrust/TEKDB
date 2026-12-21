@@ -24,6 +24,6 @@ input[type="password"] {
   line-height: 2;
 }
 
-.highlight {
+:global(.highlight) {
   background-color: yellow;
 }
