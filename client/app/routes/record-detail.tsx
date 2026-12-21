@@ -20,6 +20,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
       "citations",
       "resourceactivitymediaevents",
       "Resourcesactivityevents",
+      "people",
     ] as const satisfies readonly Parameters<typeof fetchRecordDetails>[0][]
   ).find((type) => type === params.type);
 
@@ -231,18 +232,21 @@ const RecordDetailRoute: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="row">
-              <div className={`row ${styles.recordEntry}`}>
-                <div className="col">
-                  <em>
-                    Entered by {recordDetails.record.enteredbyname} on{" "}
-                    {recordDetails.record.enteredbydate} | Modified by{" "}
-                    {recordDetails.record.modifiedbyname} on{" "}
-                    {recordDetails.record.modifiedbydate}
-                  </em>
+            {recordDetails.record?.enteredbyname &&
+              recordDetails.record?.modifiedbyname && (
+                <div className="row">
+                  <div className={`row ${styles.recordEntry}`}>
+                    <div className="col">
+                      <em>
+                        Entered by {recordDetails.record.enteredbyname} on{" "}
+                        {recordDetails.record.enteredbydate} | Modified by{" "}
+                        {recordDetails.record.modifiedbyname} on{" "}
+                        {recordDetails.record.modifiedbydate}
+                      </em>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              )}
           </div>
         </div>
       </div>

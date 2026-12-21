@@ -38,6 +38,7 @@ export const ModelTypeToName = {
     citations: "Bibliographic Source",
     resourceactivitymediaevents: "Resource-Activity-Media Event",
     resourcesactivityevents: "Activity",
+    people: "People"
 } as const;
     
 export const ModelType = Object.keys(ModelTypeToName) as (keyof typeof ModelTypeToName)[];
