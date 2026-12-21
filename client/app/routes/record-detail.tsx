@@ -1,7 +1,7 @@
 import styles from "./record-detail.module.css";
 
 import React from "react";
-import { useLoaderData, useNavigate } from "react-router";
+import { Link, useLoaderData, useLocation } from "react-router";
 import type { Route } from "./+types/record-detail";
 import { ModelTypeToName } from "../types";
 import { fetchRecordDetails, mediaUrl } from "../api/tekdbApi";
@@ -41,7 +41,11 @@ export function HydrateFallback() {
 
 const RecordDetailRoute: React.FC = () => {
   const recordDetails = useLoaderData<typeof clientLoader>();
-  const navigate = useNavigate();
+  // Set by the search results table so we can return to the same query.
+  const location = useLocation();
+  const searchParams =
+    (location.state as { searchParams?: string } | null)?.searchParams ?? "";
+    
 
   return (
     <div className="container-fluid">
@@ -50,13 +54,12 @@ const RecordDetailRoute: React.FC = () => {
           <div className="container">
             <div className={`row ${styles.contentRow}`}>
               <div className="col col-md-6">
-                <button
-                  type="button"
-                  onClick={() => navigate(-1)}
+                <Link
+                  to={`/search${searchParams}`}
                   className={`${styles.backButton}`}
                 >
                   <Arrow direction="left" /> Back to results
-                </button>
+                </Link>
               </div>
               <div className="col col-md-4 text-right">
                 <ExportLinks
