@@ -112,7 +112,17 @@ const Table: React.FC<{ data: Result[]; columns: any[] }> = ({
                         key={cell.id}
                         className={cell.column.columnDef.meta?.className ?? ""}
                       >
-                        <table.FlexRender cell={cell} />
+                        {cell.column.id === "name" ? (
+                          <a
+                            className={styles.resultLink}
+                            href={row.original.link}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <table.FlexRender cell={cell} />
+                          </a>
+                        ) : (
+                          <table.FlexRender cell={cell} />
+                        )}
                       </td>
                     );
                   })}

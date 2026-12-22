@@ -98,7 +98,6 @@
 
 .backButton {
   background-color: var(--white);
-  border-color: var(--black);
   color: var(--black);
   font-family: var(--font-sans-serif-bold);
   line-height: 1.75;
@@ -106,6 +105,8 @@
   font-size: 0.9375em;
   letter-spacing: 0.125em;
   padding: 0.6375em 1.375em;
+  border: 2px solid var(--black);
+  text-decoration: none;
 }
 
 .backButton:hover {

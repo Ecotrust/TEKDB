@@ -27,3 +27,14 @@ input[type="password"] {
 :global(.highlight) {
   background-color: yellow;
 }
+
+.resultLink {
+  color: var(--dark_font);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.resultLink:hover {
+  text-decoration: none;
+  color: var(---dark_font);
+}
