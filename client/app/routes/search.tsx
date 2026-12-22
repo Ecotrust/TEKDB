@@ -7,6 +7,7 @@ import {
   useTable,
   metaHelper,
 } from "@tanstack/react-table";
+import { useLocation, useNavigate } from "react-router";
 import { Table as BTable } from "react-bootstrap";
 
 import { useSearch } from "../context/searchContext";
@@ -15,7 +16,8 @@ import SearchInput from "../components/search-input";
 import { CATEGORIES } from "../types";
 import type { Result } from "../types";
 
-import "./search.css";
+import styles from "./search.module.css";
+import ExportLinks from "../components/export-links";
 
 interface ColumnMeta {
   className?: string;
@@ -33,6 +35,8 @@ const Table: React.FC<{ data: Result[]; columns: any[] }> = ({
   data,
   columns,
 }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const table = useTable(
     {
       features,
@@ -94,18 +98,35 @@ const Table: React.FC<{ data: Result[]; columns: any[] }> = ({
         <tbody>
           {table.getRowModel().rows.map((row) => {
             return (
-              <tr key={row.id} onClick={() => console.log(row.original.link)}>
-                {row.getAllCells().map((cell) => {
-                  return (
-                    <td
-                      key={cell.id}
-                      className={cell.column.columnDef.meta?.className ?? ""}
-                    >
-                      <table.FlexRender cell={cell} />
-                    </td>
-                  );
-                })}
-              </tr>
+                <tr
+                  key={row.id}
+                  onClick={() =>
+                    navigate(row.original.link, {
+                      state: { searchParams: location.search },
+                    })
+                  }
+                >
+                  {row.getAllCells().map((cell) => {
+                    return (
+                      <td
+                        key={cell.id}
+                        className={cell.column.columnDef.meta?.className ?? ""}
+                      >
+                        {cell.column.id === "name" ? (
+                          <a
+                            className={styles.resultLink}
+                            href={row.original.link}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <table.FlexRender cell={cell} />
+                          </a>
+                        ) : (
+                          <table.FlexRender cell={cell} />
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
             );
           })}
         </tbody>
@@ -175,7 +196,7 @@ const SearchRoute: React.FC = () => {
       columnHelper.accessor("category_name", {
         cell: (info) => info.getValue(),
         meta: {
-          className: "category-name-col",
+          className: `${styles.categoryNameCol}`,
         },
       }),
       columnHelper.accessor("name", {
@@ -196,19 +217,17 @@ const SearchRoute: React.FC = () => {
 
   return (
     <div className="container content-container">
-      <form className="explore-form" onSubmit={onSubmit}>
+      <form className={styles.exploreForm} onSubmit={onSubmit}>
         <div className="form-group row">
           <div className="col col-md-2"></div>
           <div className="col col-md-8">
-            <div className="input-group query-input-group">
-              <SearchInput
-                onInputChange={handleQueryChange}
-                placeholder="Search"
-                submitValue="Apply Filter"
-                showSubmitButton={true}
-                value={query}
-              />
-            </div>
+            <SearchInput
+              onInputChange={handleQueryChange}
+              placeholder="Search"
+              submitValue="Apply Filter"
+              showSubmitButton={true}
+              value={query}
+            />
           </div>
           <div className="col col-md-2"></div>
         </div>
@@ -228,9 +247,9 @@ const SearchRoute: React.FC = () => {
         </div>
       </form>
       <div className="row content-row">
-        <div className="col col-md-8 results-left ">
+        <div className="col col-md-8">
           <div className="row justify-content-center">
-            <div className="col-auto px-4 results-control-left">
+            <div className="col-auto px-4">
               <span>
                 Results: {results.length}
                 <i>
@@ -240,25 +259,11 @@ const SearchRoute: React.FC = () => {
                 </i>
               </span>
             </div>
-            <div className="col-auto px-4 results-controls-right">
-              <div id="export-links">
-                <span>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="12"
-                    height="14.571"
-                    viewBox="0 0 12 14.571"
-                  >
-                    <path
-                      id="Icon_material-file-download"
-                      data-name="Icon material-file-download"
-                      d="M19.5,9.643H16.071V4.5H10.929V9.643H7.5l6,6Zm-12,7.714v1.714h12V17.357Z"
-                      transform="translate(-7.5 -4.5)"
-                    />
-                  </svg>
-                </span>
-                <a>.csv</a>|<a>.xlsx</a>
-              </div>
+            <div className="col-auto px-4">
+              <ExportLinks 
+                csvLink=""
+                xlsxLink=""
+              />
             </div>
           </div>
         </div>

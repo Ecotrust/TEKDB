@@ -1,4 +1,5 @@
-import './search-input.css';
+import styles from './search-input.module.css';
+import Arrow from "./arrow";
 
 type SearchInputProps = {
   onInputChange: (query: string) => void;
@@ -16,8 +17,9 @@ const SearchInput: React.FC<SearchInputProps> = ({
   value,
 }) => {
   return (
-    <div className={`input-group query-input-group${showSubmitButton ? " has-submit-button" : ""}`}>
-      <span className="input-group-text" id="search-icon-label">
+    <div className={`${styles.queryInputGroup} ${showSubmitButton ? styles["has-submit-button"] : ""}`}>
+      <div className="input-group">
+      <span className={`input-group-text ${styles.searchIconLabel}`} id="search-icon-label">
         <svg
           id="Symbol_62_2"
           data-name="Symbol 62 – 2"
@@ -42,7 +44,7 @@ const SearchInput: React.FC<SearchInputProps> = ({
       </span>
       <input
         type="text"
-        className="form-control"
+        className={`form-control ${styles.searchText}`}
         id="search-text"
         name="query"
         placeholder={placeholder}
@@ -50,8 +52,9 @@ const SearchInput: React.FC<SearchInputProps> = ({
         onChange={(e) => onInputChange(e.target.value)}
         value={value}
       />
-      {showSubmitButton && <span className="search-arrow arrow-right"></span>}
-      <input type="submit" id="query-form-submit" value={submitValue} />
+      </div>
+      {showSubmitButton && <span className={`${styles.searchArrow}`}><Arrow direction="right" /></span>}
+      <input type="submit" id="query-form-submit" value={submitValue} className={styles.queryFormSubmit}/>
     </div>
   );
 };

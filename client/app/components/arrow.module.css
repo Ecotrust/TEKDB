@@ -1,0 +1,21 @@
+.arrowRight {
+  display: inline-block;
+  position: relative;
+}
+
+.arrowRight,
+.arrowLeft {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+}
+
+.arrowRight {
+  margin-left: 4px;
+}
+
+.arrowLeft {
+  margin-right: 4px;
+}

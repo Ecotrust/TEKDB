@@ -1,0 +1,160 @@
+.accentBg {
+  background: var(--accent_bg);
+}
+
+.fullHeightRow {
+  min-height: calc(100vh - var(--header_height));
+}
+
+.recordWrapper,
+.contentRow {
+  padding-top: calc(var(--margin_top) * 2);
+  padding-bottom: var(--margin_bottom);
+}
+
+.recordType {
+  font-family: var(--font-sans-serif-extrabold);
+  letter-spacing: var(--letter_spacing);
+  text-transform: uppercase;
+}
+
+.recordTypeResources {
+  color: var(--secondary_d);
+}
+
+.recordTypePlaces {
+  color: var(--secondary_c);
+}
+
+.recordTypeCitations {
+  color: var(--primary_c);
+}
+
+.recordTypeMedia {
+  color: var(--secondary_b);
+}
+
+.recordData {
+  margin-top: calc(var(--margin_top) / 2);
+}
+
+.recordData a {
+  color: black;
+}
+
+.recordData a:hover {
+  color: #336633;
+}
+
+.recordData strong {
+  font-family: var(--font-sans-serif-bold);
+  font-size: 0.75em;
+  font-weight: 400;
+  letter-spacing: 0.125em;
+  margin-right: 4px;
+  text-transform: uppercase;
+}
+
+.recordData span {
+  font-size: 1.125em;
+  letter-spacing: 0.05em;
+}
+
+.relationshipRow {
+  margin-bottom: 0.5em;
+}
+
+.relationshipRow a {
+  color: black;
+}
+
+.relationshipRow a:hover {
+  color: #336633;
+}
+
+.recordLink {
+  color: black;
+}
+.recordLink:hover {
+  color: black;
+}
+
+.btnDownload {
+  display: inline-block;
+  border-color: var(--black);
+  color: var(--black);
+  margin: var(--margin_top) 0 var(--margin_bottom);
+  background: transparent;
+  border-radius: var(--default_border_radius);
+  font-size: 0.9375em;
+  letter-spacing: 0.125em;
+  padding: 0.6375em 1.375em;
+}
+
+.btnDownload:hover {
+  background: var(--primary_a);
+  color: var(--btn_color);
+}
+
+.backButton {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-sans-serif-bold);
+  line-height: 1.75;
+  border-radius: var(--default_border_radius);
+  font-size: 0.9375em;
+  letter-spacing: 0.125em;
+  padding: 0.6375em 1.375em;
+  border: 2px solid var(--black);
+  text-decoration: none;
+}
+
+.backButton:hover {
+  color: #363;
+  border-color: #363;
+  background-color: #eee;
+}
+
+.sourceExcerpt {
+  margin-left: 1em;
+  color: #555;
+  font-size: 12px;
+}
+
+.relationshipDiv {
+  margin: var(--margin_top) 0 var(--margin_bottom);
+}
+
+.relatedLink {
+  border-bottom: 2px solid var(--primary_a);
+  text-decoration: none;
+}
+
+.recordIcon {
+  width: 30px;
+  height: 100%;
+}
+
+.recordEntry {
+  margin: var(--margin_top) 0 var(--margin_bottom);
+  text-align: center;
+}
+.mediaImage {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.relatedLink {
+  border-bottom: 2px solid var(--primary_a);
+  text-decoration: none;
+}
+
+.relationshipTitle {
+  color: var(--secondary_a);
+  font-family: var(--font-sans-serif-extrabold);
+  font-size: 1em;
+  letter-spacing: var(--letter_spacing);
+  margin: var(--margin_top) 0 var(--margin_bottom);
+  text-transform: uppercase;
+}

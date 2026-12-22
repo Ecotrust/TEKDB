@@ -1,9 +1,11 @@
 import React from "react";
 import { Link } from "react-router";
+import { Container, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import LoginModal from "./login-modal";
 import { useLogin } from "../context/loginContext";
+import { djangoBaseUrl } from "../api/tekdbApi";
 
-import "./header.css";
+import styles from "./header.module.css";
 
 export type HeaderProps = {
   projIcons: {
@@ -23,98 +25,80 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const { loginForm, showLoginModal, setShowLoginModal } = useLogin();
 
-  const logoUrl = projIcons.logo
-    ? // @ts-ignore
-      `${import.meta.env.VITE_API_BASE_URL}${projIcons.logo}`
-    : "";
+  const logoUrl = projIcons.logo || "";
 
   return (
     <header>
-      <nav className="navbar navbar-expand-md navbar-light">
-        <div className="container">
-          <a className="navbar-brand" href="/">
+      <Navbar expand="md" className={styles.header}>
+        <Container>
+          <Navbar.Brand className={`${styles.navbarBrand}`} href="/">
             <div
-              className={`navbar-brand-wrapper text-${projTextPlacement}`}
+              className={`${styles.navbarBrandWrapper} ${styles[`text-${projTextPlacement}`]}`}
               style={{ backgroundImage: `url(${logoUrl})` }}
             >
-              <div className="navbar-brand-text">{projLogoText}</div>
+              <div className={styles.navbarBrandText}>{projLogoText}</div>
             </div>
-          </a>
-
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-
-          <div className="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul className="navbar-nav me-auto mb-2 mb-md-0 justify-content-end align-items-center">
+          </Navbar.Brand>
+          <Navbar.Toggle aria-controls="navbarSupportedContent" />
+          <Nav></Nav>
+          <Navbar.Collapse id="navbarSupportedContent">
+            <ul
+              className={`navbar-nav ${styles.navbarNav}`}
+            >
               <li
-                className={`nav-item ${pageTitle === "About" ? "active" : ""}`}
+                className={`nav-item ${styles.navItem} ${pageTitle === "About" ? styles.active : ""}`}
               >
-                <Link to="/about" className="nav-link">
+                <Link to="/about" className={`nav-link ${styles.navLink}`}>
                   About
                 </Link>
               </li>
               <li
-                className={`nav-item ${pageTitle === "Results" || pageTitle === "Search" ? "active" : ""}`}
+                className={`nav-item ${styles.navItem} ${pageTitle === "Results" || pageTitle === "Search" ? styles.active : ""}`}
               >
                 <>
                   {loginForm.isAuthenticated ? (
-                    <Link to="/explore" className="nav-link nav-explore">
+                    <Link
+                      to="/explore"
+                      className={`nav-link ${styles.navLink} nav-explore`}
+                    >
                       Search
                     </Link>
                   ) : (
-                    <a className="nav-link nav-explore disabled">Search</a>
+                    <a
+                      className={`nav-link ${styles.navLink} nav-explore ${styles.disabled}`}
+                    >
+                      Search
+                    </a>
                   )}
                 </>
               </li>
               <li
-                className={`nav-item ${pageTitle === "Help" ? "active" : ""}`}
+                className={`nav-item ${styles.navItem} ${pageTitle === "Help" ? styles.active : ""}`}
               >
-                <Link to="/help" className="nav-link">
+                <Link to="/help" className={`nav-link ${styles.navLink}`}>
                   Help
                 </Link>
               </li>
               {loginForm.isAuthenticated ? (
-                <li className="nav-item dropdown user-menu">
-                  <a
-                    className="nav-link dropdown-toggle"
-                    href="#"
-                    role="button"
-                    id="userDropdown"
-                    data-bs-toggle="dropdown"
-                    aria-expanded="false"
+                <NavDropdown
+                  title={loginForm?.username}
+                  className={`nav-item ${styles.navItem} dropdown ${styles.userMenu}`}
+                  align="end"
+                >
+                  <NavDropdown.Item
+                    href={`${djangoBaseUrl}/admin/`}
+                    target="_blank"
                   >
-                    {loginForm?.username}
-                  </a>
-                  <ul className="dropdown-menu" aria-labelledby="userDropdown">
-                    <li>
-                      <a
-                        className="dropdown-item"
-                        href="/admin"
-                        target="_blank"
-                      >
-                        Administration
-                      </a>
-                    </li>
-                    <li>
-                      <a className="dropdown-item" href="/logout?next=/">
-                        Logout
-                      </a>
-                    </li>
-                  </ul>
-                </li>
+                    Administration
+                  </NavDropdown.Item>
+                  <NavDropdown.Item href="/logout?next=/">
+                    Logout
+                  </NavDropdown.Item>
+                </NavDropdown>
               ) : (
-                <li className="nav-item user-menu">
+                <li className={`nav-item ${styles.navItem} ${styles.userMenu}`}>
                   <button
-                    className="header-button nav-link"
+                    className={`header-button ${styles.navLink}`}
                     onClick={() => setShowLoginModal(true)}
                   >
                     Login
@@ -122,9 +106,9 @@ const Header: React.FC<HeaderProps> = ({
                 </li>
               )}
             </ul>
-          </div>
-        </div>
-      </nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
       <LoginModal
         show={showLoginModal}
         handleClose={() => setShowLoginModal(false)}

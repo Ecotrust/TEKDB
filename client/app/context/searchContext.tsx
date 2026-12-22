@@ -173,8 +173,13 @@ export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
     fetchLatestResults,
   ]);
 
-  // if the categories param is missing, select all categories in the URL
+  // if the categories param is missing, select all categories in the URL.
+  // Only on the pages that use categories: rewriting other routes' URLs
+  // (e.g. a record page) would drop their navigation state.
   useEffect(() => {
+    if (location.pathname !== "/search" && location.pathname !== "/explore") {
+      return;
+    }
     if (categoriesParam === null) {
       setSearchParams(
         (searchParams) => {
@@ -184,7 +189,7 @@ export const SearchProvider: React.FC<SearchProviderProps> = ({ children }) => {
         { replace: true },
       );
     }
-  }, [categoriesParam, setSearchParams]);
+  }, [location.pathname, categoriesParam, setSearchParams]);
 
   const value = {
     categories,

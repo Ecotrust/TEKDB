@@ -1,4 +1,4 @@
-import './checkbox.css';
+import styles from './checkbox.module.css';
 
 const Checkbox = ({
   label,
@@ -10,16 +10,16 @@ const Checkbox = ({
   checked: boolean;
 }) => {
   return (
-    <span className="checkbox-control">
+    <span className={`${styles.checkboxControl}`}>
       <input
         type="checkbox"
         onChange={() => onChange()}
         checked={checked}
         aria-label={label}
         id={`check-${label.toLowerCase()}`}
-        className="checkbox-input"
+        className={`${styles.checkboxInput}`}
       />
-      <label htmlFor={`check-${label.toLowerCase()}`} className="checkbox-label"></label> {label}
+      <label htmlFor={`check-${label.toLowerCase()}`} className={styles.checkboxLabel}></label> {label}
     </span>
   );
 };

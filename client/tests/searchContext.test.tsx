@@ -112,6 +112,23 @@ describe("SearchProvider", () => {
       expect(mockedSubmitSearch).not.toHaveBeenCalled();
       expect(result.current.results).toEqual([]);
     });
+
+    it("leaves the URL and navigation state alone on other routes", async () => {
+      const state = { searchParams: "?categories=places&filter=salmon" };
+      const wrapper = ({ children }: { children: ReactNode }) => (
+        <MemoryRouter
+          initialEntries={[{ pathname: "/explore/places/1", state }]}
+        >
+          <SearchProvider>{children}</SearchProvider>
+          <LocationSpy />
+        </MemoryRouter>
+      );
+      renderHook(() => useSearch(), { wrapper });
+
+      await waitFor(() => expect(currentLocation.pathname).toBe("/explore/places/1"));
+      expect(currentLocation.search).toBe("");
+      expect(currentLocation.state).toEqual(state);
+    });
   });
 
   describe("categories", () => {
