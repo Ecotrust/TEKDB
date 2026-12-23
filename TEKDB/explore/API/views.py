@@ -388,7 +388,7 @@ class ExportRecord(APIView):
             from xlsxwriter.workbook import Workbook
 
             output = io.BytesIO()
-            workbook = Workbook(output, {"in_membory": True})
+            workbook = Workbook(output, {"in_memory": True})
             worksheet = workbook.add_worksheet()
             workbook.add_format({"bold": True})
             row = 0
@@ -699,7 +699,7 @@ class Download(APIView):
             from xlsxwriter.workbook import Workbook
 
             output = io.BytesIO()
-            workbook = Workbook(output, {"in_membory": True})
+            workbook = Workbook(output, {"in_memory": True})
             worksheet = workbook.add_worksheet()
             bold = workbook.add_format({"bold": True})
             rows.insert(0, fieldnames)
