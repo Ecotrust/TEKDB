@@ -261,8 +261,8 @@ const SearchRoute: React.FC = () => {
             </div>
             <div className="col-auto px-4">
               <ExportLinks 
-                csvLink=""
-                xlsxLink=""
+                csvLink={() => {}}
+                xlsxLink={() => {}}
               />
             </div>
           </div>

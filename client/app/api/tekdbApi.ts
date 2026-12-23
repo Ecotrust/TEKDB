@@ -72,3 +72,23 @@ export async function fetchRecordDetails(
   );
   return resp.data;
 }
+
+type DownloadFormat = "csv" | "xlsx";
+
+export async function exportRecord({format, modelType, id}: {format: DownloadFormat, modelType: ModelType, id: string}): Promise<void> {
+
+  const response = await tekdbApi.get<Blob>(
+    `/api/export/${modelType}/${id}/${format}/`,
+    { responseType: "blob" },
+  );
+
+  // Trigger a browser download of the exported file
+  const url = URL.createObjectURL(response.data);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${modelType}_${id}.${format}`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}

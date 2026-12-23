@@ -1,6 +1,6 @@
 import styles from "./export-links.module.css";
 
-const ExportLinks: React.FC<{ csvLink: string; xlsxLink: string }> = ({
+const ExportLinks: React.FC<{ csvLink: () => void; xlsxLink: () => void }> = ({
   csvLink,
   xlsxLink,
 }) => (
@@ -20,8 +20,8 @@ const ExportLinks: React.FC<{ csvLink: string; xlsxLink: string }> = ({
         />
       </svg>
     </span>
-    <a href={csvLink}>.csv</a>|
-    <a href={xlsxLink}>.xls</a>
+    <a href="#" onClick={(event) => { event.preventDefault(); csvLink(); }}>.csv</a>|
+    <a href="#" onClick={(event) => { event.preventDefault(); xlsxLink(); }}>.xls</a>
   </div>
 );
 

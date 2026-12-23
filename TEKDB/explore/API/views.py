@@ -364,7 +364,7 @@ class ExploreById(APIView):
 class ExportRecord(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
-    def get(self, request, model_type, id, format):
+    def get(self, request, model_type, id, file_format):
         models = _get_model_by_type(model_type)
         if len(models) != 1:
             return Response(
@@ -382,7 +382,7 @@ class ExportRecord(APIView):
             )
 
         filename = f"{model_type}_{id}_{record_dict.get('name', 'record')}"
-        if format == "xls":
+        if file_format in ("xls", "xlsx"):
             # XLSX export
             import io
             from xlsxwriter.workbook import Workbook
