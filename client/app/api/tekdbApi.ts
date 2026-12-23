@@ -3,7 +3,11 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from "axios";
-import type { ModelType, RecordDetailsResponse } from "~/types";
+import type {
+  FilterCategories,
+  ModelType,
+  RecordDetailsResponse,
+} from "~/types";
 
 // Public URL of the Django app, used for API calls and links to Django pages (e.g. /admin).
 export const djangoBaseUrl = (
@@ -75,8 +79,15 @@ export async function fetchRecordDetails(
 
 type DownloadFormat = "csv" | "xlsx";
 
-export async function exportRecord({format, modelType, id}: {format: DownloadFormat, modelType: ModelType, id: string}): Promise<void> {
-
+export async function exportRecord({
+  format,
+  modelType,
+  id,
+}: {
+  format: DownloadFormat;
+  modelType: ModelType;
+  id: string;
+}): Promise<void> {
   const response = await tekdbApi.get<Blob>(
     `/api/export/${modelType}/${id}/${format}/`,
     { responseType: "blob" },
@@ -87,6 +98,34 @@ export async function exportRecord({format, modelType, id}: {format: DownloadFor
   const link = document.createElement("a");
   link.href = url;
   link.download = `${modelType}_${id}.${format}`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+export async function exportRecords({
+  query,
+  categories,
+  format,
+}: {
+  query: string;
+  categories: FilterCategories[];
+  format: DownloadFormat;
+}): Promise<void> {
+  const response = await tekdbApi.get<Blob>(`/api/export/`, {
+    params: {
+      query,
+      file_format: format,
+      ...Object.fromEntries(categories.map((category) => [category, "true"])),
+    },
+    responseType: "blob",
+  });
+
+  const url = URL.createObjectURL(response.data);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `TEK_RESULTS.${format}`;
   document.body.appendChild(link);
   link.click();
   link.remove();

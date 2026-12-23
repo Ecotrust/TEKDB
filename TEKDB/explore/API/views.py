@@ -684,7 +684,7 @@ class Download(APIView):
     def get(self, request):
         categories = self.get_category_list(request)
         results = self.get_results(request.GET.get("query"), categories)
-        format_type = request.GET.get("format")
+        format_type = request.GET.get("file_format")
         filename = "TEK_RESULTS"
         fieldnames = ["id", "name", "description", "type"]
         rows = []
