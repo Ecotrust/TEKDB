@@ -2,6 +2,10 @@
   background: var(--accent_bg);
 }
 
+.textRight {
+  text-align: right;
+}
+
 .fullHeightRow {
   min-height: calc(100vh - var(--header_height));
 }

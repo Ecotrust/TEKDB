@@ -364,7 +364,7 @@ class ExploreById(APIView):
 class ExportRecord(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
-    def get(self, request, model_type, id, format):
+    def get(self, request, model_type, id, file_format):
         models = _get_model_by_type(model_type)
         if len(models) != 1:
             return Response(
@@ -382,13 +382,15 @@ class ExportRecord(APIView):
             )
 
         filename = f"{model_type}_{id}_{record_dict.get('name', 'record')}"
-        if format == "xls":
+        if file_format in ("xls", "xlsx"):
             # XLSX export
             import io
             from xlsxwriter.workbook import Workbook
 
             output = io.BytesIO()
-            workbook = Workbook(output, {"in_membory": True})
+            workbook = Workbook(
+                output, {"in_memory": True, "strings_to_formulas": False}
+            )
             worksheet = workbook.add_worksheet()
             workbook.add_format({"bold": True})
             row = 0
@@ -684,7 +686,7 @@ class Download(APIView):
     def get(self, request):
         categories = self.get_category_list(request)
         results = self.get_results(request.GET.get("query"), categories)
-        format_type = request.GET.get("format")
+        format_type = request.GET.get("file_format")
         filename = "TEK_RESULTS"
         fieldnames = ["id", "name", "description", "type"]
         rows = []
@@ -699,7 +701,9 @@ class Download(APIView):
             from xlsxwriter.workbook import Workbook
 
             output = io.BytesIO()
-            workbook = Workbook(output, {"in_membory": True})
+            workbook = Workbook(
+                output, {"in_memory": True, "strings_to_formulas": False}
+            )
             worksheet = workbook.add_worksheet()
             bold = workbook.add_format({"bold": True})
             rows.insert(0, fieldnames)

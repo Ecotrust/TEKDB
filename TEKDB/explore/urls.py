@@ -38,7 +38,7 @@ urlpatterns = [
     path("api/search/", api_views.ExploreSearch.as_view()),
     path("api/export/", api_views.Download.as_view()),
     path(
-        "api/export/<str:model_type>/<int:id>/<str:format>/",
+        "api/export/<str:model_type>/<int:id>/<str:file_format>/",
         api_views.ExportRecord.as_view(),
     ),
     path(

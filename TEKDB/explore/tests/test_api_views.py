@@ -468,7 +468,7 @@ class DownloadViewTest(TestCase):
         self.client.force_login(self.user)
 
     def test_download_csv(self):
-        url = "/api/export?query=test&places=true&format=csv"
+        url = "/api/export?query=test&places=true&file_format=csv"
         response = self.client.get(url, follow=True)
 
         self.assertEqual(response.status_code, 200)
@@ -480,8 +480,7 @@ class DownloadViewTest(TestCase):
         self.assertIn("name", response.content.decode())
 
     def test_download_xlsx(self):
-        url = "/api/export?query=test&places=true&format=xlsx"
-        url = "/api/export?query=test&places=true&format=csv"
+        url = "/api/export?query=test&places=true&file_format=xlsx"
         response = self.client.get(url, follow=True)
 
         self.assertEqual(response.status_code, 200)

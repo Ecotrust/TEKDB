@@ -18,6 +18,7 @@ import type { Result } from "../types";
 
 import styles from "./search.module.css";
 import ExportLinks from "../components/export-links";
+import { exportRecords } from "../api/tekdbApi";
 
 interface ColumnMeta {
   className?: string;
@@ -261,8 +262,8 @@ const SearchRoute: React.FC = () => {
             </div>
             <div className="col-auto px-4">
               <ExportLinks 
-                csvLink=""
-                xlsxLink=""
+                csvLink={() => exportRecords({ query: searchedQuery, categories, format: "csv" })}
+                xlsxLink={() => exportRecords({ query: searchedQuery, categories, format: "xlsx" })}
               />
             </div>
           </div>

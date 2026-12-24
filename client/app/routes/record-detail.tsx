@@ -4,7 +4,7 @@ import React from "react";
 import { Link, useLoaderData, useLocation } from "react-router";
 import type { Route } from "./+types/record-detail";
 import { ModelTypeToName } from "../types";
-import { fetchRecordDetails, mediaUrl } from "../api/tekdbApi";
+import { exportRecord, fetchRecordDetails, mediaUrl } from "../api/tekdbApi";
 import Arrow from "../components/arrow";
 import ExportLinks from "../components/export-links";
 
@@ -61,10 +61,10 @@ const RecordDetailRoute: React.FC = () => {
                   <Arrow direction="left" /> Back to results
                 </Link>
               </div>
-              <div className="col col-md-4 text-right">
+              <div className={`col col-md-6 ${styles.textRight}`}>
                 <ExportLinks
-                  csvLink={`api/export/${recordDetails.model}/${recordDetails.id}/csv/`}
-                  xlsxLink={`api/export/${recordDetails.model}/${recordDetails.id}/xls/`}
+                  csvLink={() => exportRecord({format: "csv", modelType: recordDetails.model, id: recordDetails.id})}
+                  xlsxLink={() => exportRecord({format: "xlsx", modelType: recordDetails.model, id: recordDetails.id})}
                 />
               </div>
             </div>
