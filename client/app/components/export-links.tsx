@@ -20,8 +20,25 @@ const ExportLinks: React.FC<{ csvLink: () => void; xlsxLink: () => void }> = ({
         />
       </svg>
     </span>
-    <a href="#" onClick={(event) => { event.preventDefault(); csvLink(); }}>.csv</a>|
-    <a href="#" onClick={(event) => { event.preventDefault(); xlsxLink(); }}>.xls</a>
+    <a
+      href="#"
+      onClick={(event) => {
+        event.preventDefault();
+        csvLink();
+      }}
+    >
+      .csv
+    </a>{" "}
+    |{" "}
+    <a
+      href="#"
+      onClick={(event) => {
+        event.preventDefault();
+        xlsxLink();
+      }}
+    >
+      .xls
+    </a>
   </div>
 );
 

@@ -61,7 +61,7 @@ const RecordDetailRoute: React.FC = () => {
                   <Arrow direction="left" /> Back to results
                 </Link>
               </div>
-              <div className="col col-md-4 text-right">
+              <div className={`col col-md-6 ${styles.textRight}`}>
                 <ExportLinks
                   csvLink={() => exportRecord({format: "csv", modelType: recordDetails.model, id: recordDetails.id})}
                   xlsxLink={() => exportRecord({format: "xlsx", modelType: recordDetails.model, id: recordDetails.id})}
